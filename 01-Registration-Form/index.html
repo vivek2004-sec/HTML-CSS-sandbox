@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML & CSS Sandbox</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    <header>WELCOME 
+              <br>  TO
+        <br> GCOEK</header>
+    <main>
+        <br>
+        <form action="heading">
+            <div>
+                <label for="name">Enter the Name :</label>
+                <input type="text" name="name" id="name">
+
+
+            </div>
+            <br>
+            <div>
+                <label for="PRN">Enter the PRN :</label>
+                <input type="text" name="PRN" id="PRN" required>
+
+
+            </div>
+            <br>
+            <div>
+                <label for="PRN">Enter the Email:</label>
+                <input type="email" name="email" id="email" required>
+
+
+            </div>
+            <br>
+            <div>
+                <label for="date of birth">Enter the Date of Birth :</label>
+                <input type="date" name="gmail" id="gmail" required>
+
+
+            </div>
+            <br>
+            <div>
+                <label for="department">Enter the Department:</label>
+<select name="department" id="department">
+    <option value="hr">CSE</option>
+    <option value="it">Information Technology</option>
+    <option value="marketing">E&TC</option>
+    <option value="sales">AIDS</option>
+    <option value="finance">MECHANICAL</option>
+</select>
+
+
+
+            </div>
+            <br>
+            <div>
+                <label for="address">Enter your Address:</label>
+                <textarea id="address" name="address" rows="4" cols="50" placeholder="123 Main St, City, State, ZIP Code"></textarea>
+                
+            </div>
+            <br>
+            <div>
+                <label>Gender :</label>
+                <input type="radio" id="male" name="gender" value="male">
+                <label for="male">Male</label>
+                
+                <input type="radio" id="female" name="gender" value="female">
+                <label for="female">Female</label>
+                
+                <input type="radio" id="other" name="gender" value="other">
+                <label for="other">Other</label>
+            </div>
+            <br>
+            <button type="submit">SUBMIT</button>
+            
+        </form>
+    </main>
+    <!-- ... all your form code above ... -->
+
+<script>
+  document.querySelector("form").addEventListener("submit", function (e) {
+    const name = document.getElementById("name").value.trim();
+    const prn = document.getElementById("PRN").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const dob = document.getElementById("gmail").value.trim(); // 'gmail' is id for DOB
+    const department = document.getElementById("department").value;
+    const address = document.getElementById("address").value.trim();
+    const gender = document.querySelector('input[name="gender"]:checked');
+
+    let errorMessages = [];
+
+    if (!name) {
+      errorMessages.push("Name is required.");
+    }
+
+    if (!prn) {
+      errorMessages.push("PRN is required.");
+    }
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      errorMessages.push("A valid email is required.");
+    }
+
+    if (!dob) {
+      errorMessages.push("Date of birth is required.");
+    }
+
+    if (!department) {
+      errorMessages.push("Please select a department.");
+    }
+
+    if (!address) {
+      errorMessages.push("Address cannot be empty.");
+    }
+
+    if (!gender) {
+      errorMessages.push("Please select your gender.");
+    }
+
+    if (errorMessages.length > 0) {
+      e.preventDefault(); // Stop form from submitting
+      alert("Please fix the following errors:\n\n" + errorMessages.join("\n"));
+    }
+  });
+</script>
+</body>
+</html>
+
+</body>
+</html>

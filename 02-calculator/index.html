@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Form Validation</title> 
+    <link rel="stylesheet" href="style.css">
+    <style>
+        input, textarea {
+            padding: 8px;
+            margin: 5px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        button {
+            padding: 10px 20px;
+            margin-top: 10px;
+            color:rgb(24, 2, 3);
+            background-color:rgb(165, 161, 204);
+            margin:35%;
+          
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+        #form-container {
+            width: 300px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #d31010;
+            border-radius: 5px;
+            background-color: rgb(135, 139, 139);
+        }
+    </style>
+</head>
+<body>
+    <div id="form-container">
+        <h2>Employee Details</h2>
+        <form id="employeeForm" onsubmit="return validateForm()">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name">
+            <span id="nameError" class="error"></span><br>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email">
+            <span id="emailError" class="error"></span><br>
+
+            <label for="mobile">Mobile No.:</label>
+            <input type="text" id="mobile" name="mobile" placeholder="Enter your mobile number">
+            <span id="mobileError" class="error"></span><br>
+
+            <label for="address">Address:</label>
+            <textarea id="address" name="address" placeholder="Enter your address"></textarea>
+            <span id="addressError" class="error"></span><br>
+
+            <label for="salary">Salary:</label>
+            <input type="text" id="salary" name="salary" placeholder="Enter your salary">
+            <span id="salaryError" class="error"></span><br>
+
+            <button type="submit">Submit</button>
+            
+        </form>
+    </div>
+  
+
+    <script>
+        function validateForm() {
+            let isValid = true;
+
+            
+            document.getElementById('nameError').textContent = '';
+            document.getElementById('emailError').textContent = '';
+            document.getElementById('mobileError').textContent = '';
+            document.getElementById('addressError').textContent = '';
+            document.getElementById('salaryError').textContent = '';
+
+            
+            const name = documentgetElementById('name').value;
+            if (name === '') {
+                document.getElementById('nameError').textContent = 'Name is required';
+                isValid = false;
+            }
+
+            
+            const email = document.getElementById('email').value;
+            const emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+            if (email === '') {
+                document.getElementById('emailError').textContent = 'Email is required';
+                isValid = false;
+            } else if (!emailPattern.test(email)) {
+                document.getElementById('emailError').textContent = 'Please enter a valid email';
+                isValid = false;
+            }
+
+            
+            const mobile = document.getElementById('mobile').value;
+            const mobilePattern = /^[0-9]{10}$/;
+            if (mobile === '') {
+                document.getElementById('mobileError').textContent = 'Mobile number is required';
+                isValid = false;
+            } else if (!mobilePattern.test(mobile)) {
+                document.getElementById('mobileError').textContent = 'Please enter a valid 10-digit mobile number';
+                isValid = false;
+            }
+
+            
+            const address = document.getElementById('address').value;
+            if (address === '') {
+                document.getElementById('addressError').textContent = 'Address is required';
+                isValid = false;
+            }
+
+            
+            const salary = document.getElementById('salary').value;
+            const salaryPattern = /^[0-9]+(\.[0-9]{1,2})?$/;
+            if (salary === '') {
+                document.getElementById('salaryError').textContent = 'Salary is required';
+                isValid = false;
+            } else if (!salaryPattern.test(salary)) {
+                document.getElementById('salaryError').textContent = 'Please enter a valid salary amount';
+                isValid = false;
+            }
+
+            return isValid;
+        }
+    </script>
+</body>
+</html>

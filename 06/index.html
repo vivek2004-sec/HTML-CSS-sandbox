@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Prime Numbers Finder</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #eef2f3;
+        text-align: center;
+        padding: 40px;
+      }
+
+      h1 {
+        color: #333;
+      }
+
+      .container {
+        background-color: #fff;
+        padding: 30px;
+        max-width: 500px;
+        margin: auto;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      input[type="number"] {
+        padding: 10px;
+        margin: 10px;
+        width: 80%;
+        font-size: 16px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+      }
+
+      button {
+        padding: 10px 20px;
+        font-size: 16px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+
+      button:hover {
+        background-color: #0056b3;
+      }
+
+      .output {
+        margin-top: 20px;
+        font-weight: bold;
+        color: #222;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Prime Numbers Between Two Numbers</h1>
+
+    <div class="container">
+      <input
+        type="number"
+        id="startNum"
+        placeholder="Enter starting number"
+        required
+      />
+      <br />
+      <input
+        type="number"
+        id="endNum"
+        placeholder="Enter ending number"
+        required
+      />
+      <br />
+      <button onclick="findPrimes()">Find Prime Numbers</button>
+
+      <div class="output" id="resultArea"></div>
+    </div>
+
+    <script>
+      // Function to check if a number is prime
+      function isPrime(n) {
+        if (n < 2) return false;
+        for (let i = 2; i <= Math.sqrt(n); i++) {
+          if (n % i === 0) return false;
+        }
+        return true;
+      }
+
+      // Main function to find primes between two numbers
+      function findPrimes() {
+        const start = parseInt(document.getElementById("startNum").value);
+        const end = parseInt(document.getElementById("endNum").value);
+        const resultArea = document.getElementById("resultArea");
+
+        if (isNaN(start) || isNaN(end)) {
+          resultArea.innerText = "Please enter valid numbers.";
+          return;
+        }
+
+        if (start > end) {
+          resultArea.innerText =
+            "Starting number should be less than or equal to ending number.";
+          return;
+        }
+
+        let primes = [];
+        for (let i = start; i <= end; i++) {
+          if (isPrime(i)) {
+            primes.push(i);
+          }
+        }
+
+        if (primes.length === 0) {
+          resultArea.innerText = `No prime numbers found between ${start} and ${end}.`;
+        } else {
+          resultArea.innerText =
+            `Prime numbers between ${start} and ${end}: \n` + primes.join(", ");
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,130 @@
+/* Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-image: url('pexels-pixabay-531880.jpg');
+    color: #1a1a1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 15px;
+    align-content: center;
+    direction: -500px;
+}
+
+header {
+    font-weight: 900;
+    font-size: 10rem;
+    margin-bottom: 25px; 
+    background: linear-gradient(90deg, #b3a69f, #64d430);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 1.5px;
+    user-select: none;
+}
+
+form {
+  background: #fff;
+  padding: 1.5em 2em;      /* responsive padding */
+  border-radius: 12px;
+  align-self: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  max-width: 560px;        /* smaller max width */
+  width: 100%;             /* full width on small screens */
+  box-sizing: border-box;  /* include padding in width */
+  margin: 0 auto;          /* center horizontally */
+  height: 900px;
+}
+form div {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #444444;
+    font-size: 0.9rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1.8px solid #b2dfdb;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    font-family: 'Poppins', sans-serif;
+    resize: vertical;
+    background-color: #f9fdfd;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="date"]:focus,
+select:focus,
+textarea:focus {
+    border-color: #4caf50;
+    box-shadow: 0 0 8px rgba(76, 175, 80, 0.4);
+    outline: none;
+}
+
+div:last-of-type {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+input[type="radio"] {
+    transform: scale(1.15);
+    cursor: pointer;
+}
+
+label[for="male"],
+label[for="female"],
+label[for="other"] {
+    margin: 0;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+button[type="submit"] {
+    background: linear-gradient(90deg, #4caf50, #8e24aa);
+    border: none;
+    color: white;
+    font-weight: 700;
+    padding: 12px 0;
+    border-radius: 14px;
+    font-size: 1rem;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+    transition: background 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background: linear-gradient(90deg, #388e3c, #6a1b9a);
+}
+
+
+@media (max-width: 400px) {
+  form {
+    padding: 1em 1.2em;   /* reduce padding on small screens */
+    max-width: 100%;      /* use full width */
+  }
+    header {
+        font-size: 1.7rem;
+        margin-bottom: 20px;
+    }
+}

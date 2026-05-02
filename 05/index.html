@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>String Length & Reverse Number</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #eef2f3;
+        padding: 40px;
+        text-align: center;
+      }
+
+      h1 {
+        color: #333;
+      }
+
+      .container {
+        background-color: white;
+        max-width: 500px;
+        margin: 20px auto;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      input[type="text"],
+      input[type="number"] {
+        padding: 10px;
+        width: 90%;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 16px;
+      }
+
+      button {
+        padding: 10px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 5px;
+        background-color: #007bff;
+        color: white;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #0056b3;
+      }
+
+      .result {
+        margin-top: 15px;
+        font-weight: bold;
+        color: #222;
+      }
+
+      hr {
+        margin: 30px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>JavaScript Function Demonstration</h1>
+
+    <div class="container">
+      <h2>a) Calculate Length of a String</h2>
+      <input type="text" id="stringInput" placeholder="Enter a string" />
+      <br />
+      <button onclick="calculateStringLength()">Get Length</button>
+      <div class="result" id="stringResult"></div>
+    </div>
+
+    <hr />
+
+    <div class="container">
+      <h2>b) Reverse Digits of a Number</h2>
+      <input type="number" id="numberInput" placeholder="Enter a number" />
+      <br />
+      <button onclick="reverseNumber()">Reverse Number</button>
+      <div class="result" id="numberResult"></div>
+    </div>
+
+    <script>
+      // Function to calculate the length of a given string
+      function calculateStringLength() {
+        const input = document.getElementById("stringInput").value;
+        const length = input.length;
+        document.getElementById("stringResult").innerText =
+          "Length of the string: " + length;
+      }
+
+      // Function to reverse the digits of a number
+      function reverseNumber() {
+        const num = document.getElementById("numberInput").value;
+        if (num === "") {
+          document.getElementById("numberResult").innerText =
+            "Please enter a number.";
+          return;
+        }
+        const reversed = num.toString().split("").reverse().join("");
+        document.getElementById("numberResult").innerText =
+          "Reversed number: " + reversed;
+      }
+    </script>
+  </body>
+</html>
